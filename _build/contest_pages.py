@@ -132,6 +132,10 @@ PAGES = [  # slug, 見出し, 説明, 条件
 ]
 nav = '<p class="cl-nav">' + ''.join(f'<a href="/concours/list/{s}/">{h.replace("が出られる歌のコンクール", "").replace("で出られる歌のコンクール", "")}</a>' for s, h, _, _ in PAGES) + '<a href="/concours/shimekiri/">しめきりカレンダー</a></p>'
 
+GPBOX = ('<div class="cl-box" style="border-color:#B9530F"><p style="margin:0 0 4px;font-weight:700;color:#7a3a0a">うたごえナビのコンクール「こどもの歌声グランプリ」</p>'
+         '<p style="margin:0">スマートフォンでとった動画1本で出られます。予選・本選はなく、出た方の全員に講評と賞状が届きます。幼児からシニアまでの8部門で、ジャンルは自由です。'
+         'お申しこみの受けつけは2027年3月1日からです。<a href="/grandprix/">募集要項を見る</a></p></div>')
+
 def page(path, title, h1, desc, intro, lis, crumbs, extra=''):
     head = re.sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', HEAD, count=1)
     head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', head, count=1)
@@ -148,7 +152,7 @@ def page(path, title, h1, desc, intro, lis, crumbs, extra=''):
     head = head.replace('</head>', ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (il, bc)) + '</head>', 1)
     bch = ' <span aria-hidden="true">›</span> '.join([f'<a href="{u}">{n}</a>' for n, u in crumbs[:-1]] + [f'<span>{crumbs[-1][0]}</span>'])
     body = (f'<div class="wrap"><nav class="bc" aria-label="パンくずリスト">{bch}</nav></div>' + LCSS + '<div class="cl">' +
-            f'<h1>{esc(h1)}</h1>{intro}' +
+            f'<h1>{esc(h1)}</h1>{intro}' + GPBOX +
             (f'<ul class="cl-l">{"".join(item(c, d) for d, c in lis)}</ul>' if lis else '<p>いまは、これからしめきりの大会がありません。<a href="/concours/">コンクールさがし</a>でほかの条件もごらんください。</p>') +
             extra + '<h2>ほかの一覧</h2>' + nav +
             '<p style="margin-top:20px">会場に行かず、動画だけで出られる<a href="/grandprix/">こどもの歌声グランプリ</a>もあります。幼児からシニア（65歳以上）までの8部門です。</p></div>')
