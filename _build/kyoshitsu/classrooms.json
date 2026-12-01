@@ -27368,13 +27368,17 @@
    "声楽",
    "合唱"
   ],
-  "ages": "若い方からシニアまで（男性は紹介制）。60歳以上向けのコーラスクラスあり",
-  "ageTags": [],
-  "online": "不明",
-  "url": "https://hikarisoprano.com/lesson.html",
-  "note": "ソプラノ歌手による声楽の個人レッスン。音大・宝塚受験コースもある。",
+  "ages": "おとな・シニア（シニア向けのコーラスクラスあり）",
+  "ageTags": [
+   "adult",
+   "senior"
+  ],
+  "online": "なし",
+  "url": "https://hikarisoprano.com/",
+  "note": "ソプラノ歌手による声楽の個人レッスン。初心者の方から経験者まで。体験レッスンあり、オンラインレッスンはなし（教室からのご連絡で確認）",
   "listingOnly": false,
-  "senior": ""
+  "senior": "歓迎",
+  "seniorCourse": "シニア向けコーラス"
  },
  {
   "name": "Amabile音楽教室",
