@@ -86,4 +86,16 @@ for p in glob.glob('*/index.html'):
             new = new[:k2] + box('子役・キッズモデルのオーディションに申しこめるところ', '芸能プロダクションやキッズモデルの登録先です（上で紹介したオーディションとは別のものです）。合格したあとや登録のあとにかかる費用があるかどうかは、申しこむ前に公式サイトでたしかめてください。', ['avance', 'theatre2', 'castnet']) + new[k2:]
     if new != s:
         save(p, new); n += 1
+# 4) シニア歓迎の教室ページ：記事リンクの前に案内
+for p in glob.glob('kyoshitsu/senior/*/index.html') + ['kyoshitsu/senior/index.html']:
+    if not os.path.exists(p): continue
+    s = strip(open(p).read())
+    i = s.find('<h2>シニアの方が教室をえらぶときに読みたい記事</h2>')
+    if i < 0: continue
+    b = box('オンラインや全国で習える教室',
+            'お近くに合う教室が見つからないときや、まずは家で試したいときは、全国に教室がある大手の教室やオンラインのレッスンも候補になります。体験レッスンから始められます。',
+            ['sheer', 'nayutas', 'avalon', 'eys'])
+    s = s[:i] + b + s[i:]
+    save(p, s); n += 1
+
 print('pages updated:', n)
