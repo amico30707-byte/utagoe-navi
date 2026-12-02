@@ -18,6 +18,9 @@ ADS = {
   'tsubaki':ad('3N1YIE+EHJQPE+4N3U+5YRHE', 'www15', '【椿音楽教室】'),
   'wacca':  ad('4BGDZ7+9A0A8I+5OGK+5YJRM', 'www19', '東京のボイトレならWACCA MUSIC SCHOOL'),
   'theatre':ad('3BQDI1+6DTFDE+1E2S+6ARKY', 'www14', '【テアトルアカデミー】演技・ダンス・ヴォーカル・声優のレッスン'),
+  'theatre2':ad('3BQDI1+6DTFDE+1E2S+6A4FM', 'www18', 'テアトルアカデミー'),
+  'avance': ad('3Z0M23+BX9N0Y+5DJS+5YJRM', 'www15', '坂上忍がプロデュースする芸能プロダクション【アヴァンセ】'),
+  'castnet':ad('3H9XD5+21TUVM+1LZS+66WOY', 'www13', '書類選考ナシ！誰でもキッズモデル！'),
 }
 PR = '<span class="pr-tag">PR</span>'
 START, END = '<!--ads-start-->', '<!--ads-end-->'
@@ -33,6 +36,7 @@ def strip(s):
 def save(p, s):
     open(p, 'w').write(s)
 
+AUD = {'shiki-kodomo-audition', 'kids-audition', 'kodomo-audition', 'kodomo-musical', 'kids-musical'}
 n = 0
 # 1) くらべる記事：表のリンクを広告リンクに、各教室の最後に案内
 p = 'voitore-kyoshitsu-hikaku/index.html'
@@ -74,6 +78,12 @@ for p in glob.glob('*/index.html'):
     if boxes:
         i = new.find('<p class="art-tags">')
         new = new[:i] + boxes + new[i:]
+    # 子役・オーディションの記事：2つめの見出しの前に案内
+    if p.split('/')[0] in AUD:
+        k1 = new.find('<h2', new.find('<div class="art-body">'))
+        k2 = new.find('<h2', k1 + 3) if k1 > 0 else -1
+        if k2 > 0:
+            new = new[:k2] + box('子役・キッズモデルのオーディションに申しこめるところ', '芸能プロダクションやキッズモデルの登録先です（上で紹介したオーディションとは別のものです）。合格したあとや登録のあとにかかる費用があるかどうかは、申しこむ前に公式サイトでたしかめてください。', ['avance', 'theatre2', 'castnet']) + new[k2:]
     if new != s:
         save(p, new); n += 1
 print('pages updated:', n)
