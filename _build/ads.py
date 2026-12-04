@@ -2,33 +2,12 @@
 """A8の広告をページに入れる（なんどでも実行してだいじょうぶ）。
 python3 _build/ads.py   ※リポジトリのルートで実行
 """
-import os, re, glob
+import os, re, glob, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
-def ad(mat, host, text):
-    return (f'<a href="https://px.a8.net/svt/ejp?a8mat={mat}" rel="nofollow sponsored" target="_blank">{text}</a>'
-            f'<img border="0" width="1" height="1" src="https://{host}.a8.net/0.gif?a8mat={mat}" alt="" loading="lazy">')
-
-ADS = {
-  'sheer':  ad('4BGDZ7+94NDSI+2UVW+6XP76', 'www12', 'シアーミュージックの公式サイトはこちら'),
-  'nayutas':ad('4BGDZ7+8TC5AQ+4GDM+C164Y', 'www14', 'NAYUTAS（ナユタス）ボイトレスクールの公式サイト'),
-  'eys':    ad('4BGDZ7+8SQPOY+3H64+65EOI', 'www10', '生ピアノで歌う　ヴォーカル教室'),
-  'avalon': ad('4BGDZ7+941Y6Q+4FRO+60OXE', 'www16', '【アバロンミュージックスクール】'),
-  'tsubaki':ad('3N1YIE+EHJQPE+4N3U+5YRHE', 'www15', '【椿音楽教室】'),
-  'wacca':  ad('4BGDZ7+9A0A8I+5OGK+5YJRM', 'www19', '東京のボイトレならWACCA MUSIC SCHOOL'),
-  'theatre':ad('3BQDI1+6DTFDE+1E2S+6ARKY', 'www14', '【テアトルアカデミー】演技・ダンス・ヴォーカル・声優のレッスン'),
-  'theatre2':ad('3BQDI1+6DTFDE+1E2S+6A4FM', 'www18', 'テアトルアカデミー'),
-  'avance': ad('3Z0M23+BX9N0Y+5DJS+5YJRM', 'www15', '坂上忍がプロデュースする芸能プロダクション【アヴァンセ】'),
-  'castnet':ad('3H9XD5+21TUVM+1LZS+66WOY', 'www13', '書類選考ナシ！誰でもキッズモデル！'),
-}
-PR = '<span class="pr-tag">PR</span>'
-START, END = '<!--ads-start-->', '<!--ads-end-->'
-
-def box(title, lead, keys):
-    items = ''.join(f'<li>{ADS[k]}</li>' for k in keys)
-    return (f'{START}<aside class="ad-box"><p class="ad-box-t">{PR}{title}</p><p class="ad-box-l">{lead}</p>'
-            f'<ul>{items}</ul><p class="ad-box-n">広告のリンクです。料金や教室の場所は、公式サイトでたしかめてください。</p></aside>{END}')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ads_data import ADS, PR, START, END, box
 
 def strip(s):
     return re.sub(re.escape(START) + r'.*?' + re.escape(END), '', s, flags=re.S)

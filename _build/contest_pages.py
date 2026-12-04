@@ -136,6 +136,25 @@ GPBOX = ('<div class="cl-box" style="border-color:#B9530F"><p style="margin:0 0 
          '<p style="margin:0">スマートフォンでとった動画1本で出られます。予選・本選はなく、出た方の全員に講評と賞状が届きます。幼児からシニアまでの8部門で、ジャンルは自由です。'
          'お申しこみの受けつけは2027年3月1日からです。<a href="/grandprix/">募集要項を見る</a></p></div>')
 
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ads_data import box as adbox_html
+
+AD_KIDS = ['eys', 'sheer', 'nayutas']
+AD_ADULT = ['sheer', 'nayutas', 'avalon', 'tsubaki']
+
+
+def adbox(slug):
+    """一覧ページの広告。合唱団・動画の一覧には入れない。"""
+    if slug in ('youji', 'shogakusei', 'chugakusei', 'koukousei'):
+        return adbox_html('コンクールに向けて、歌をならう教室をさがす方へ',
+                          'お子様の声に合う先生に見てもらうと、曲えらびや声の出し方の迷いが減ります。体験レッスンのある教室です。', AD_KIDS)
+    if slug in ('otona', 'senior', 'karaoke'):
+        return adbox_html('大会に向けて、歌をならいたい方へ',
+                          'マイクの使い方や息の続け方は、一度見てもらうと変わることがあります。体験レッスンのある教室です。', AD_ADULT)
+    return ''
+
+
 def page(path, title, h1, desc, intro, lis, crumbs, extra=''):
     head = re.sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', HEAD, count=1)
     head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', head, count=1)
@@ -168,7 +187,7 @@ for slug, h, intro, pred in PAGES:
     h1 = f'{h}一覧【{yr}年】'
     made.append(page(f'/concours/list/{slug}/', f'{h1}｜しめきり順｜うたごえナビ', h1,
                      f'{h}を、しめきりの近い順にまとめました（{len(lis)}大会）。部門・出かた・参加費・地域がひと目でわかります。', f'<p>{intro}</p>' + note, lis,
-                     [('トップ', '/'), ('コンクールさがし', '/concours/'), (h1, f'/concours/list/{slug}/')]))
+                     [('トップ', '/'), ('コンクールさがし', '/concours/'), (h1, f'/concours/list/{slug}/')], adbox(slug)))
 # 月ごと
 months = collections.OrderedDict()
 for d, c in upcoming(lambda c: True):
