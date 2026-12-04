@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ads_data import ADS, PR, START, END, box
+from ads_data import ADS, PR, START, END, box, table
 
 def strip(s):
     return re.sub(re.escape(START) + r'.*?' + re.escape(END), '', s, flags=re.S)
@@ -62,7 +62,13 @@ for p in glob.glob('*/index.html'):
         k1 = new.find('<h2', new.find('<div class="art-body">'))
         k2 = new.find('<h2', k1 + 3) if k1 > 0 else -1
         if k2 > 0:
-            new = new[:k2] + box('子役・キッズモデルのオーディションに申しこめるところ', '芸能プロダクションやキッズモデルの登録先です（上で紹介したオーディションとは別のものです）。合格したあとや登録のあとにかかる費用があるかどうかは、申しこむ前に公式サイトでたしかめてください。', ['avance', 'theatre2', 'castnet']) + new[k2:]
+            new = new[:k2] + table(
+                'ほかにも子役・キッズモデルのオーディションをさがす方へ',
+                'ひとつの劇団や事務所だけでなく、いくつか見てくらべてから決める方法もあります。下は、お子様の募集をしている事務所・登録先です（上で紹介したオーディションとは別のものです）。',
+                [('avance', '芸能プロダクション。オーディションと体験レッスンの申しこみができます'),
+                 ('theatre2', '赤ちゃんモデルから子役まで。演技・歌・ダンスのレッスンがあります'),
+                 ('castnet', 'キッズモデル・子役の登録先。書類選考なしと書かれています')],
+                '広告のリンクです。応募できる年れい、合格したあとや登録のあとにかかる費用は、申しこむ前にかならず各社の公式サイトでたしかめてください。') + new[k2:]
     if new != s:
         save(p, new); n += 1
 # 4) シニア歓迎の教室ページ：記事リンクの前に案内

@@ -28,3 +28,17 @@ def box(title, lead, keys):
     items = ''.join(f'<li>{ADS[k]}</li>' for k in keys)
     return (f'{START}<aside class="ad-box"><p class="ad-box-t">{PR}{title}</p><p class="ad-box-l">{lead}</p>'
             f'<ul>{items}</ul><p class="ad-box-n">{NOTE}</p></aside>{END}')
+
+
+def table(title, lead, rows, note=None):
+    """広告を表にして出す（1社ずつ並べるより見くらべやすい）。rows は (キー, ひとこと)。"""
+    tr = ''.join(f'<tr><td>{ADS[k]}</td><td>{html_esc(t)}</td></tr>' for k, t in rows)
+    return (f'{START}<aside class="ad-box"><p class="ad-box-t">{PR}{title}</p><p class="ad-box-l">{lead}</p>'
+            f'<div style="overflow-x:auto"><table class="ad-t"><thead><tr><th>申しこみ先</th><th>どんなところ</th></tr></thead>'
+            f'<tbody>{tr}</tbody></table></div>'
+            f'<p class="ad-box-n">{note or NOTE}</p></aside>{END}')
+
+
+def html_esc(s):
+    import html as _h
+    return _h.escape(s, quote=True)
