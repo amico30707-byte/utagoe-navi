@@ -382,6 +382,15 @@ DESCRIPTION:くわしくは公式サイトでご確認ください https://www.s
 URL:https://www.shingu-bunka.jp/event/40344/
 END:VEVENT
 BEGIN:VEVENT
+UID:nhk-nodojiman-kumamoto-2027@utagoe-navi.jp
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:しめきり：NHKのど自慢（熊本県熊本市）（2027年2月21日 生放送／熊本城ホール メインホール（主催：NHK熊本放送局・熊本市））
+DESCRIPTION:くわしくは公式サイトでご確認ください https://www.city.kumamoto.jp/kiji00373843/index.html
+URL:https://www.city.kumamoto.jp/kiji00373843/index.html
+END:VEVENT
+BEGIN:VEVENT
 UID:himeji-kokyoshi-37@utagoe-navi.jp
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20261211
